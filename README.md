@@ -16,7 +16,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.andretodman:streamkit-android:1.0.0")
+    implementation("com.github.andretodman:streamkit-android:1.0.1")
 }
 ```
 

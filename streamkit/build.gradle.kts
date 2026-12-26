@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.github.andretodman"
-version = "1.0.0"
+version = "1.0.1"
 
 android {
     namespace = "com.pubfuse.streamkit"
@@ -34,6 +34,15 @@ publishing {
         register<MavenPublication>("release") {
             artifactId = "streamkit-android"
             afterEvaluate { from(components["release"]) }
+            // Keep this block: without a contact here, JitPack fills in the GitHub owner's own email.
+            pom {
+                name.set("Pubfuse Stream Kit for Android")
+                description.set("Live video, audio and data for Android apps")
+                url.set("https://streamkit.pubfuse.com")
+                licenses { license { name.set("MIT License"); url.set("https://opensource.org/license/mit") } }
+                developers { developer { id.set("pubfuse"); name.set("Pubfuse"); email.set("support@pubfuse.com") } }
+                scm { url.set("https://github.com/andretodman/streamkit-android") }
+            }
         }
     }
 }
