@@ -2,6 +2,12 @@
 
 Live video and audio rooms for Android apps, on [Pubfuse Stream Kit](https://streamkit.pubfuse.com). Android 7 (API 24) or later.
 
+## Try the demo app
+
+[Install it on your phone](https://github.com/andretodman/streamkit-android/releases/latest/download/streamkit-demo.apk) (Android asks you to allow installs from your browser), or open this folder in Android Studio and run `demo`. Sign in with a free [Stream Kit account](https://streamkit.pubfuse.com/signup), press **Go live**, and send someone a watch link. There is nothing to configure.
+
+Start your own app from it: `DemoViewModel.kt` joins the room and `MainActivity.kt` shows the video. `DemoAccount.kt` is the only demo-only file. In your app, your server does that job.
+
 ## Install
 
 ```kotlin

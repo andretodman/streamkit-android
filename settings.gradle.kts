@@ -5,4 +5,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "streamkit-android"
-include(":streamkit")
+include(":streamkit", ":demo")
