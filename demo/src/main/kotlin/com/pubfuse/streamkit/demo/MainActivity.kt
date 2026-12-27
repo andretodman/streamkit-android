@@ -193,7 +193,10 @@ private fun Video(track: VideoTrack, mirror: Boolean, modifier: Modifier) {
         onDispose { runCatching { track.removeSink(view) } } // the track is already gone after a disconnect
     }
     DisposableEffect(Unit) { onDispose { view.release() } }
-    AndroidView({ view }, modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)), update = { it.setMirror(mirror) })
+    // The view takes the shape of the video, so the whole picture shows. A view of a fixed size would crop it.
+    Box(modifier.fillMaxWidth(), Alignment.Center) {
+        AndroidView({ view }, Modifier.wrapContentSize().clip(RoundedCornerShape(8.dp)), update = { it.setMirror(mirror) })
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
